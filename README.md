@@ -3,7 +3,7 @@ Official Veil desktop app releases.
 
 <div align="center">
 
-<img src="assets/veil-assist-cover.png" width="100%" alt="Veil Assist" />
+<img src="assets/veil-assist-cover.jpg" width="100%" alt="Veil Assist" />
 
 <h1>Veil Assist</h1>
 
