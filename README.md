@@ -1,11 +1,35 @@
 Official Veil desktop app releases.
 # Veil Assist
 
-Veil Assist is a small, privacy-aware floating desktop copilot for calls, presentations, and focused work. It provides a keyboard-driven overlay, meeting sessions with screen and audio recording, realtime transcription, automatic answer suggestions, session notes, and Gemini, OpenAI, or custom OpenAI-compatible providers.
+<div align="center">
 
+<img src="assets/veil-assist-cover.png" width="100%" alt="Veil Assist" />
+
+<h1>Veil Assist</h1>
+
+### Stay present. Veil keeps up.
+
+A privacy-aware floating desktop assistant for calls, presentations, and focused work.
+
+[Website](https://veil-assist.punkuzshah.com.np) · [Releases](https://github.com/punkuz/veil-releases) · [Report an Issue](https://github.com/punkuz/veil-assist/issues)
+
+</div>
+
+---
+
+
+## ✨ See Veil Assist in Action
+
+<div align="center">
+
+<img src="assets/veil-live-session.jpg" width="75%" alt="Veil Assist live session" />
+
+</div>
+
+Veil Assist brings real-time transcription, contextual AI answers, and session notes into a floating desktop experience.
+
+---
 Current version: **0.7.0-beta.18**
-
-This project deliberately does **not** disguise its process, bypass monitoring software, or promise universal invisibility. Electron's capture-protection API works on supported capture paths, but current Electron documentation warns that newer macOS applications using ScreenCaptureKit may still capture protected windows. Always test with the exact conferencing app and capture mode you intend to use.
 
 ## Run locally
 
