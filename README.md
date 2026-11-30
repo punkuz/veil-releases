@@ -28,6 +28,71 @@ A privacy-aware floating desktop assistant for calls, presentations, and focused
 
 Veil Assist brings real-time transcription, contextual AI answers, and session notes into a floating desktop experience.
 
+
+## 🏗️ Architecture Overview
+
+Veil Assist combines an Electron desktop application, Supabase-backed authentication and session management, realtime transcription, AI-powered answer generation, and local session storage.
+
+```mermaid
+flowchart TB
+    USER["User"]
+
+    subgraph APP["Electron Desktop Application"]
+        UI["Floating Interface"]
+        SESSION["Session Manager"]
+        CAPTURE["Screen & Audio Capture"]
+        CONTEXT["Context & Question Processing"]
+        STORAGE["Local Session Storage"]
+        SECURE["Electron safeStorage"]
+    end
+
+    subgraph BACKEND["Supabase"]
+        AUTH["Supabase Auth"]
+        DB["Profiles & Credits"]
+        ADMIN["Role-Protected Admin Functions"]
+    end
+
+    subgraph AI["AI Providers"]
+        TRANSCRIBE["Realtime Transcription"]
+        ANSWER["AI Answer Generation"]
+        GEMINI["Gemini"]
+        OPENAI["OpenAI"]
+        CUSTOM["Custom OpenAI-Compatible APIs"]
+    end
+
+    USER --> UI
+    UI --> SESSION
+    SESSION --> CAPTURE
+    CAPTURE --> CONTEXT
+
+    UI --> AUTH
+    AUTH --> DB
+    DB --> ADMIN
+
+    CONTEXT --> TRANSCRIBE
+    TRANSCRIBE --> CONTEXT
+    CONTEXT --> ANSWER
+
+    ANSWER --> GEMINI
+    ANSWER --> OPENAI
+    ANSWER --> CUSTOM
+
+    CONTEXT --> STORAGE
+    SESSION --> STORAGE
+    SECURE --> STORAGE
+```
+
+### Core Components
+
+- **Electron:** Desktop interface, floating overlay, keyboard controls and session lifecycle.
+- **Supabase:** Authentication, user profiles, role management, session credits and usage records.
+- **Session Processing:** Screen context, audio transcription and question detection.
+- **AI Providers:** Gemini, OpenAI and custom OpenAI-compatible providers.
+- **Local Storage:** Session recordings, transcripts, notes and answer history.
+- **Secure Storage:** Encrypts AI provider keys and Supabase session tokens using Electron safeStorage.
+
+---
+
 ---
 Current version: **0.7.0-beta.18**
 
